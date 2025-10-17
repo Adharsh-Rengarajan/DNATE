@@ -39,6 +39,87 @@ This project was developed for the **Northeastern University DNATE Hackathon (Oc
 - Includes key talking points and structured frameworks.
 - Helps users compare their answers with model guidance.
 
+```mermaid
+classDiagram
+    %% ================= FRONTEND =================
+    class MSLFrontend {
+      +Select Persona & Question
+      +Record Audio/Video Response
+      +Submit Confidence & Quality Ratings
+      +Add Personal Notes
+      +View Practice History
+      +View Progress Dashboard
+      +Fetch Sample Expert Responses
+    }
 
+    %% ================= BACKEND =================
+    class NodeBackend {
+      +Authenticate MSL via JWT
+      +Serve Questions & Personas
+      +Store Practice Sessions
+      +Compute Progress Metrics
+      +Generate Signed Recording URLs
+      +Restrict Access by user_id
+    }
+
+    %% ================= CONTROLLERS =================
+    class AuthController {
+      +login()
+      +register()
+      +refresh()
+    }
+
+    class QuestionsController {
+      +listQuestions(category, difficulty, persona)
+      +getQuestion(questionId)
+    }
+
+    class PersonasController {
+      +listPersonas()
+      +getPersona(personaId)
+      +getPersonaQuestions(personaId)
+    }
+
+    class SessionsController {
+      +createSession(userId, questionId, personaId)
+      +updateSession(confidence, quality, notes)
+      +getSessionHistory(userId)
+    }
+
+    class ProgressController {
+      +getProgress(userId)
+      +getDashboard(userId)
+    }
+
+    class ResponsesController {
+      +listSampleResponses(questionId)
+    }
+
+    %% ================= DATABASE =================
+    class PostgreSQL {
+      <<Database>>
+      +users
+      +personas
+      +questions
+      +practice_sessions
+      +user_progress
+      +sample_responses
+    }
+
+    %% ================= RELATIONSHIPS =================
+    MSLFrontend --> NodeBackend : REST API Calls (JSON)
+    NodeBackend --> AuthController
+    NodeBackend --> QuestionsController
+    NodeBackend --> PersonasController
+    NodeBackend --> SessionsController
+    NodeBackend --> ProgressController
+    NodeBackend --> ResponsesController
+
+    AuthController --> PostgreSQL : users
+    QuestionsController --> PostgreSQL : questions
+    PersonasController --> PostgreSQL : personas
+    SessionsController --> PostgreSQL : practice_sessions
+    ProgressController --> PostgreSQL : user_progress
+    ResponsesController --> PostgreSQL : sample_responses
 
 
